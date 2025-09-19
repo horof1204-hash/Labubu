@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galaxy School</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>🚀 Galaxy School</h1>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Rocket_cartoon.svg" class="rocket" alt="Rocket">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#news">News</a>
+      <a href="#classes">Classes</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+      
+    </nav>
+  </header>
+
+  <!-- ===== MAIN GALAXY MAP ===== -->
+  <main id="home" class="galaxy">
+    <h2>Explore Our Subjects 🌌</h2>
+
+
+    <div class="planet-info" id="planet-info">Click a planet to learn more!</div>
+    <div class="solar-system">
+        <a href="index.html"><div class="planet sun">🌞<br>Home</div></a>
+        <a href="space-club.html"><div class="planet space">🛰️<br>Space Club</div></a>
+        <a href="math.html"><div class="planet math">🪐<br>Math</div></a>
+      <a href="science.html"><div class="planet science">🌍<br>Science</div></a>
+      <a href="language.html"><div class="planet language">🌙<br>Language</div></a>
+      <a href="art-sports.html"><div class="planet art">⭐<br>Art & Sports</div></a>
+  <a href="history.html"><div class="planet history">📜<br>History</div></a>
+  <a href="music.html"><div class="planet music">🎶<br>Music</div></a>
+  <a href="tech.html"><div class="planet tech">💻<br>Technology</div></a>
+  <a href="constellations.html"><div class="planet constellations">🌌<br>Constellations</div></a>
+  <a href="missions.html"><div class="planet missions">🚀<br>Space Missions</div></a>
+</div>
+  </main>
+  
+
+  <!-- ===== NEWS SECTION ===== -->
+  <section id="news">
+    <h2>📰 Latest News</h2>
+    <article>
+      <h3>Digital fest has just been announced!</h3>
+      <p>Students are invited to showcase their projects in the upcoming  Digital Fest.</p>
+    </article>
+    <article>
+      <h3>Galaxy Learning 🌟</h3>
+      <p>Join us for a week full of interstellar sports activities and competitions.</p>
+     
+    </article>
+  </section>
+
+  <!-- ===== CLASSES SECTION ===== -->
+  <section id="classes">
+    <aside></aside>
+    <h2>📚 Our Classes</h2>
+    <div class="class-grid">
+      <div class="class-card">🔢 Math Explorers</div>
+      <div class="class-card">🔬 Science Lab</div>
+      <div class="class-card">📝 Language Masters</div>
+      <div class="class-card">🎨 Art Creators</div>
+      <div class="class-card">⚽ Sports Stars</div>
+      <div class="class-card">💻 Coding Club</div>
+      <div class="class-card">🎶 Music Makers</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section id="gallery">
+    <h2>🎨 Student Gallery</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">🌌 Galaxy Painting</div>
+      <div class="gallery-item">🚀 Rocket Design</div>
+      <div class="gallery-item">🌍 Science Project</div>
+      <div class="gallery-item">🪐 Math Model</div>
+      <div class="gallery-item">⭐ Sports Trophy</div>
+      <div class="gallery-item">🎶 Music Performance</div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT SECTION ===== -->
+  <section id="contact">
+    <h2>📞 Contact Us</h2>
+    <p>Email: Ayeshahannan27@gmail.com</p>
+    <p>Phone: +971 0561636904</p>
+    <p>Address: Habitat school al Tallah</p>
+  </section>
+
+  <!-- ===== SIDE PANEL ===== -->
+  <aside>
+    <h2>🏅 Space Badges</h2>
+    <div class="badge">🚀 Comet Reader</div>
+    <div class="badge">🎨 Astro-Artist</div>
+    <div class="badge">📐 Math Explorer</div>
+    <div class="badge">🌌 Galaxy Scientist</div>
+    <div class="badge">⚽ Star Athlete</div>
+    <div class="badge">💻 Tech Whiz</div>
+    <div class="badge">📚 Stellar Writer</div>
+    <div class="badge">🎶 Cosmic Musician</div>
+    <div class="badge">🧮 Number Voyager</div>
+    <div class="badge">🌠 Sky Dreamer</div>
+    <div class="badge">🧑‍🚀 Space Explorer</div>
+    <div class="badge">🌟 Bright Star</div>
+    <div class="badge">💡 Idea Inventor</div>
+    <div class="badge">🌊 Ocean Discoverer</div>
+    <div class="badge">🏆 Champion Coder</div>
+
+    <!-- many more badges can be repeated here -->
+  </aside>
+
+  <!-- ===== FOOTER ===== -->
+ 
+  <section id="space-progress">
+  <h2>🚀 Space Club Progress</h2>
+  <div id="space-badge-summary"></div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const half = localStorage.getItem("space_half_badge_v1");
+  const full = localStorage.getItem("space_full_badge_v1");
+  const box  = document.getElementById("space-badge-summary");
+  box.innerHTML = `
+    <p>Half-Way Badge: ${half ? "🏅 unlocked" : "🔒 locked"}</p>
+    <p>Full Completion: ${full ? "🌟 unlocked" : "🔒 locked"}</p>
+  `;
+});
+</script>
+
+
+  <script src="script.js"></script>
+   <footer>
+    <p>✨ Reach for the Stars in Learning! ✨</p>
+    <img src="Spaceshipimg.png" class="spaceship" alt="Spaceship">
+    <div class="footer-links">
+      <a href="#contact">Contact</a> | <a href="#">Facbook</a> | <a href="#">Instagram</a>
+    </div>
+  </footer>
+  
+</body>
+</html>

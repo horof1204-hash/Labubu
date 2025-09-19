@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Club - Galaxy School</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>🚀 Space Club</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="math.html">Math</a>
+      <a href="science.html">Science</a>
+      <a href="language.html">Language</a>
+      <a href="art-sports.html">Art & Sports</a>
+      <a href="history.html">History</a>
+      <a href="music.html">Music</a>
+      <a href="tech.html">Technology</a>
+      <a href="Space-club.html" class="active">Space Club</a>
+    </nav>
+  </header>
+
+  <!-- ===== PROGRESS PANEL ===== -->
+  <aside class="progress-panel">
+    <h2>🏅 Achievements</h2>
+    <div id="badges"></div>
+    <div id="progress-summary"></div>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+    <h2>Welcome to the Space Club! 🪐</h2>
+    <p>Answer the cosmic questions to earn badges and become a Galaxy Explorer.</p>
+
+
+    <!-- === 20 LEVELS === -->
+    <div id="levels"></div>
+        
+  </main>
+  
+  <!-- ===== FOOTER ===== -->
+ 
+  <script>
+/***********************
+ *  DATA & QUESTIONS  *
+ ***********************/
+const questions = [
+  "What is the name of our galaxy?",
+  "Which planet is known as the Red Planet?",
+  "What force keeps planets in orbit around the Sun?",
+  "Name the first human to walk on the Moon.",
+  "Which planet has the Great Red Spot?",
+  "What is the hottest planet in the Solar System?",
+  "Which planet is tilted on its side?",
+  "What is the largest moon of Jupiter?",
+  "Which planet is farthest from the Sun?",
+  "What is a shooting star actually called?",
+  "What is the term for a star’s explosive death?",
+  "What is the closest star to Earth?",
+  "Name the first satellite sent into space.",
+  "What planet is famous for its rings?",
+  "What galaxy is closest to the Milky Way?",
+  "What is the term for a year on Mars (in Earth days)?",
+  "What is the name of NASA’s most famous space telescope?",
+  "Which planet has the fastest rotation?",
+  "What is the name of the first dog in space?",
+  "What is the layer of gas surrounding Earth called?"
+];
+
+const answers = [
+  "milky way","mars","gravity","neil armstrong","jupiter","venus",
+  "uranus","ganymede","neptune","meteor","supernova","sun",
+  "sputnik","saturn","andromeda","687","hubble","jupiter","laika","atmosphere"
+];
+
+/***********************
+ *  PROGRESS STORAGE  *
+ ***********************/
+const progressKey = "spaceProgress";
+const progress = JSON.parse(localStorage.getItem(progressKey)) || {};
+
+/***********************
+ *  RENDER LEVELS     *
+ ***********************/
+const levelsDiv = document.getElementById("levels");
+questions.forEach((q,i)=>{
+  const num = i+1;
+  levelsDiv.innerHTML += `
+    <section class="level" id="level${num}">
+      <h3>Level ${num}</h3>
+      <div class="challenge">
+        <p>${q}</p>
+        <input type="text" id="ans${num}" placeholder="Your answer">
+        <button onclick="checkLevel(${num})">Submit</button>
+        <p class="feedback" id="fb${num}"></p>
+      </div>
+    </section>
+  `;
+});
+
+/***********************
+ *  UPDATE UI         *
+ ***********************/
+const badgesContainer = document.getElementById("badges");
+const summary = document.getElementById("progress-summary");
+
+function updateUI() {
+  badgesContainer.innerHTML = "";
+  summary.innerHTML = "";
+  questions.forEach((_,i)=>{
+    const key = `level${i+1}`;
+    const done = progress[key];
+    summary.innerHTML += `<p>${key}: ${done ? "✅" : "❌"}</p>`;
+    if(done){
+      badgesContainer.innerHTML += `<div class="badge">🏆 Level ${i+1}</div>`;
+    }
+  });
+}
+
+/***********************
+ *  CHECK ANSWER      *
+ ***********************/
+window.checkLevel = function(n){
+  const input = document.getElementById(`ans${n}`);
+  const fb = document.getElementById(`fb${n}`);
+  const guess = input.value.trim().toLowerCase();
+  if(guess === answers[n-1]){
+    fb.textContent = "✅ Correct!";
+    progress[`level${n}`] = true;
+    localStorage.setItem(progressKey, JSON.stringify(progress));
+    updateUI();
+
+    /* 🔵 Progress-bar update */
+    const completed = Object.values(progress).filter(Boolean).length;
+    const percent   = (completed / questions.length) * 100;
+    document.getElementById("progress-bar").style.width = percent + "%";
+
+  } else {
+    fb.textContent = "❌ Try again!";
+  }
+};
+
+updateUI();
+</script>
+  <section id="space-progress">
+  <h2>🚀 Space Club Progress</h2>
+  <div id="space-badge-summary"></div>  
+  <div id="progress-bar-wrapper">
+    <div id="progress-bar"></div>
+  </div>
+</section> 
+<script>
+  // Initialize progress bar on page load
+  const completed = Object.values(progress).filter(Boolean).length;
+  const percent   = (completed / questions.length) * 100;
+  document.getElementById("progress-bar").style.width = percent + "%";     
+</script>
+ <footer>
+    <p>✨ Reach for the Stars in Learning! ✨</p>
+  </footer>
+</body></html>
